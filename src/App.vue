@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import HelloWorld from './components/HelloWorld.vue'
 import TheWelcome from './components/TheWelcome.vue'
+import TheBox from './components/TheBox.vue'
 </script>
 
 <template>
@@ -12,8 +13,11 @@ import TheWelcome from './components/TheWelcome.vue'
     </div>
   </header>
 
-  <main>
+  <main class="static h-full w-full">
+    <!--
     <TheWelcome />
+    -->
+    <TheBox />
   </main>
 </template>
 
