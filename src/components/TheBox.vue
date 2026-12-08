@@ -14,11 +14,10 @@ const positions = [
 const currentPosition = ref(0);
 
 function updatePosition() {
-  if (currentPosition.value >= (positions.length - 1)) {
-    currentPosition.value = 0;
-    return;
-  }
-  currentPosition.value += 1;
+  const oldPosition = currentPosition.value;
+  currentPosition.value = (oldPosition >= (positions.length - 1))
+    ? 0
+    : (oldPosition + 1);
 }
 </script>
 
