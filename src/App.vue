@@ -24,29 +24,37 @@ function getNewPosition(oldPosition, positionsLength) {
     : (oldPosition + 1);
 }
 
+function getLeftDelta(origin, target) {
+  const leftDelta = target.left - origin.left;
+
+  return leftDelta;
+}
+
 function runaway() {
   const origin = mouse?.value?.$el?.getBoundingClientRect();
 
-  const newPosition = getNewPosition(
+  const newPositionKey = getNewPosition(
     currentPosition.value,
     positions.length
   );
-  currentPosition.value = newPosition;
+  currentPosition.value = newPositionKey;
 
+  const newPosition = positions[newPositionKey];
   let target;
-  if (positions[newPosition] == 'b1') {
+  if (newPosition == 'b1') {
     target = b1.value?.$el?.getBoundingClientRect();
-  } else if (positions[newPosition] == 'b2') {
+  } else if (newPosition == 'b2') {
     target = b2.value?.$el?.getBoundingClientRect();
-  } else if (positions[newPosition] == 'b3') {
+  } else if (newPosition == 'b3') {
     target = b3.value?.$el?.getBoundingClientRect();
-  } else if (positions[newPosition] == 'b4') {
+  } else if (newPosition == 'b4') {
     target = b4.value?.$el?.getBoundingClientRect();
   }
 
+  console.log({ origin, target });
   const oldOffset = offset.value;
   const newOffset = {
-    x: oldOffset.x + (target.left - origin.left),
+    x: oldOffset.x + getLeftDelta(origin, target),
     y: oldOffset.y + (target.top - origin.top),
   };
   offset.value = newOffset;
@@ -68,10 +76,10 @@ function runaway() {
     <!--
     <TheWelcome />
     -->
-    <Box ref="b1" class="top-0 left-0">B1</Box>
-    <Box ref="b2" class="top-0 right-0">B2</Box>
-    <Box ref="b3" class="bottom-0 right-0">B3</Box>
-    <Box ref="b4" class="bottom-0 left-0">B4</Box>
+    <Box ref="b1" class="top-0 left-0">X</Box>
+    <Box ref="b2" class="top-0 right-0">X</Box>
+    <Box ref="b3" class="bottom-0 right-0">X</Box>
+    <Box ref="b4" class="bottom-0 left-0">X</Box>
     <TheMouse
       ref="mouse"
       @mouseover="runaway"
