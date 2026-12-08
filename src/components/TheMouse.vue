@@ -19,13 +19,15 @@ function updatePosition() {
     ? 0
     : (oldPosition + 1);
 }
+// @mouseover="updatePosition"
 </script>
 
 <template>
-  <div
-      class="absolute border-2 border-solid rounded-md p-4"
-      :class="positions[currentPosition]"
-      @mouseover="updatePosition"
+  <div class="
+      absolute border-2 border-solid rounded-md p-4
+      hover:translate-x-2/2 ease-out duration-300
+    "
+    :class="positions[currentPosition]"
   >
     MOUSE
   </div>
@@ -33,3 +35,4 @@ function updatePosition() {
 
 <style scoped>
 </style>
+

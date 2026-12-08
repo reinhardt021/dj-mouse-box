@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import HelloWorld from './components/HelloWorld.vue'
 import TheWelcome from './components/TheWelcome.vue'
-import TheBox from './components/TheBox.vue'
+import Box from './components/Box.vue'
+import TheMouse from './components/TheMouse.vue'
 </script>
 
 <template>
@@ -17,7 +18,10 @@ import TheBox from './components/TheBox.vue'
     <!--
     <TheWelcome />
     -->
-    <TheBox />
+    <Box class="top-0 left-0">B1</Box>
+    <Box class="top-0 right-0">B2</Box>
+    <Box class="bottom-0 right-0">B3</Box>
+    <Box class="bottom-0 left-0">B4</Box>
   </main>
 </template>
 
