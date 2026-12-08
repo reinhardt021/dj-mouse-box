@@ -41,6 +41,15 @@ function runaway() {
   console.log({ target });
   console.log({ targetLeft });
 
+  console.log({ offset });
+  const oldOffset = offset.value;
+  const newOffset = {
+    x: oldOffset.x + (target.left - origin.left),
+    y: oldOffset.y + (target.top - origin.top),
+  };
+  console.log({ newOffset });
+  offset.value = newOffset;
+
   currentPosition.value = newPosition;
 }
 
