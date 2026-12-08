@@ -14,26 +14,12 @@ const b4 = ref(null);
 const mouse = ref(null);
 
 const positions = ['b1', 'b2', 'b3', 'b4'];
-/*
-const boxes = {
-  'b1': { x: 0, y: 0 },
-  'b2': { x: 0, y: 0 },
-  'b3': { x: 0, y: 0 },
-  'b4': { x: 0, y: 0 },
-};
-  */
 const currentPosition = ref(0);
-
-const box1 = ref(null);
-const box2 = ref(null);
-const box3 = ref(null);
-const box4 = ref(null);
 
 const offset = ref({ x: 0, y: 0 }); // in pixels
 
 function runaway() {
   const origin = mouse?.value?.$el?.getBoundingClientRect();
-  console.log({ origin });
 
   const oldPosition = currentPosition.value;
   const newPosition = (oldPosition >= (positions.length - 1))
@@ -50,25 +36,14 @@ function runaway() {
   } else if (positions[newPosition] == 'b4') {
     target = b4.value?.$el?.getBoundingClientRect();
   }
-  /*
-  */
-  // const positionKey = positions[newPosition];
-  // target = [positionKey]?.value?.$el?.getBoundingClientRect();
 
   const targetLeft = target?.left;
-  //console.log({ positionKey, target });
   console.log({ target });
   console.log({ targetLeft });
 
   currentPosition.value = newPosition;
 }
 
-onMounted(() =>  {
-  box1.value = b1.value?.$el?.getBoundingClientRect();
-  box2.value = b2.value?.$el?.getBoundingClientRect();
-  box3.value = b3.value?.$el?.getBoundingClientRect();
-  box4.value = b4.value?.$el?.getBoundingClientRect();
-});
 </script>
 
 <template>
