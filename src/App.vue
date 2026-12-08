@@ -18,13 +18,20 @@ const currentPosition = ref(0);
 
 const offset = ref({ x: 0, y: 0 }); // in pixels
 
+function getNewPosition(oldPosition, positionsLength) {
+  return (oldPosition >= (positionsLength - 1))
+    ? 0
+    : (oldPosition + 1);
+}
+
 function runaway() {
   const origin = mouse?.value?.$el?.getBoundingClientRect();
 
-  const oldPosition = currentPosition.value;
-  const newPosition = (oldPosition >= (positions.length - 1))
-    ? 0
-    : (oldPosition + 1);
+  const newPosition = getNewPosition(
+    currentPosition.value,
+    positions.length
+  );
+  currentPosition.value = newPosition;
 
   let target;
   if (positions[newPosition] == 'b1') {
@@ -37,20 +44,13 @@ function runaway() {
     target = b4.value?.$el?.getBoundingClientRect();
   }
 
-  const targetLeft = target?.left;
-  console.log({ target });
-  console.log({ targetLeft });
-
-  console.log({ offset });
   const oldOffset = offset.value;
   const newOffset = {
     x: oldOffset.x + (target.left - origin.left),
     y: oldOffset.y + (target.top - origin.top),
   };
-  console.log({ newOffset });
   offset.value = newOffset;
 
-  currentPosition.value = newPosition;
 }
 
 </script>
