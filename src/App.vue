@@ -40,16 +40,17 @@ function runaway() {
   currentPosition.value = newPositionKey;
 
   const newPosition = positions[newPositionKey];
-  let target;
+  let boxRef;
   if (newPosition == 'b1') {
-    target = b1.value?.$el?.getBoundingClientRect();
+    boxRef = b1;
   } else if (newPosition == 'b2') {
-    target = b2.value?.$el?.getBoundingClientRect();
+    boxRef = b2;
   } else if (newPosition == 'b3') {
-    target = b3.value?.$el?.getBoundingClientRect();
+    boxRef = b3;
   } else if (newPosition == 'b4') {
-    target = b4.value?.$el?.getBoundingClientRect();
+    boxRef = b4;
   }
+  const target = boxRef.value?.$el?.getBoundingClientRect();
 
   console.log({ origin, target });
   const oldOffset = offset.value;
