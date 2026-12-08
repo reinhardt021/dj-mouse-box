@@ -24,10 +24,13 @@ function getNewPosition(oldPosition, positionsLength) {
     : (oldPosition + 1);
 }
 
-function getLeftDelta(origin, target) {
+function getLeftDelta(origin, target, includeWidthDiff = false) {
+  const widthDiff = target.width - origin.width;
   const leftDelta = target.left - origin.left;
 
-  return leftDelta;
+  return includeWidthDiff
+    ? leftDelta + widthDiff
+    : leftDelta;
 }
 
 function runaway() {
@@ -40,13 +43,17 @@ function runaway() {
   currentPosition.value = newPositionKey;
 
   const newPosition = positions[newPositionKey];
+  let includeWidthDiff = false;
   let boxRef;
   if (newPosition == 'b1') {
     boxRef = b1;
   } else if (newPosition == 'b2') {
     boxRef = b2;
+    includeWidthDiff = true;
+    // TODO: find a better solution than this
   } else if (newPosition == 'b3') {
     boxRef = b3;
+    includeWidthDiff = true;
   } else if (newPosition == 'b4') {
     boxRef = b4;
   }
@@ -55,7 +62,7 @@ function runaway() {
   console.log({ origin, target });
   const oldOffset = offset.value;
   const newOffset = {
-    x: oldOffset.x + getLeftDelta(origin, target),
+    x: oldOffset.x + getLeftDelta(origin, target, includeWidthDiff),
     y: oldOffset.y + (target.top - origin.top),
   };
   offset.value = newOffset;
