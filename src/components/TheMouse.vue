@@ -20,12 +20,12 @@ function updatePosition() {
     : (oldPosition + 1);
 }
 // @mouseover="updatePosition"
+// hover:translate-x-2/2 ease-out duration-300
 </script>
 
 <template>
   <div class="
       absolute border-2 border-solid rounded-md p-4
-      hover:translate-x-2/2 ease-out duration-300
     "
     :class="positions[currentPosition]"
   >
