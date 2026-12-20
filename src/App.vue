@@ -25,13 +25,22 @@ function getNewPosition(oldPosition, positionsLength) {
     : (oldPosition + 1);
 }
 
-function getLeftDelta(origin, target, includeWidthDiff = false) {
-  const widthDiff = target.width - origin.width;
-  const leftDelta = target.left - origin.left;
+function getLeftDelta(origin, item, includeWidthDiff = false) {
+  const widthDiff = item.width - origin.width;
+  const leftDelta = item.left - origin.left;
 
   return includeWidthDiff
     ? leftDelta + widthDiff
     : leftDelta;
+}
+
+function getTopDelta(origin, item, includeHeightDiff = false) {
+  const heightDiff = item.height - origin.height;
+  const topDelta = item.top - origin.top;
+
+  return includeHeightDiff
+    ? topDelta + heightDiff
+    : topDelta;
 }
 
 function runaway() {
@@ -45,6 +54,7 @@ function runaway() {
 
   const newPosition = positions[newPositionKey];
   let includeWidthDiff = false;
+  let includeHeightDiff = false;
   let boxRef;
   if (newPosition == 'b1') {
     boxRef = b1;
@@ -55,16 +65,18 @@ function runaway() {
   } else if (newPosition == 'b3') {
     boxRef = b3;
     includeWidthDiff = true;
+    includeHeightDiff = true;
   } else if (newPosition == 'b4') {
     boxRef = b4;
+    includeHeightDiff = true;
   }
-  const target = boxRef.value?.$el?.getBoundingClientRect();
+  const item = boxRef.value?.$el?.getBoundingClientRect();
 
-  //console.log({ origin, target });
+  //console.log({ origin, item });
   const oldOffset = offset.value;
   const newOffset = {
-    x: oldOffset.x + getLeftDelta(origin, target, includeWidthDiff),
-    y: oldOffset.y + (target.top - origin.top),
+    x: oldOffset.x + getLeftDelta(origin, item, includeWidthDiff),
+    y: oldOffset.y + getTopDelta(origin, item, includeHeightDiff),
   };
   offset.value = newOffset;
 
