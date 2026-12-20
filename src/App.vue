@@ -5,6 +5,7 @@ import HelloWorld from './components/HelloWorld.vue'
 import TheWelcome from './components/TheWelcome.vue'
 import Box from './components/Box.vue'
 import TheMouse from './components/TheMouse.vue'
+import Mouse from './components/Mouse.vue'
 
 const b1 = ref(null);
 const b2 = ref(null);
@@ -76,7 +77,6 @@ function runaway() {
     <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
 
     <div class="wrapper">
-      <HelloWorld msg="You did it!" />
     </div>
   </header>
 
@@ -88,6 +88,9 @@ function runaway() {
     <Box ref="b2" class="top-0 right-0">.</Box>
     <Box ref="b3" class="bottom-0 right-0">.</Box>
     <Box ref="b4" class="bottom-0 left-0">.</Box>
+    <!--
+    <Mouse />
+    -->
     <TheMouse
       ref="mouse"
       @mouseover="runaway"
