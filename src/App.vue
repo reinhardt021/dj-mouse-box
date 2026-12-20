@@ -88,15 +88,17 @@ function runaway() {
     <Box ref="b2" class="top-0 right-0">.</Box>
     <Box ref="b3" class="bottom-0 right-0">.</Box>
     <Box ref="b4" class="bottom-0 left-0">.</Box>
-    <Mouse width="300" height="300" />
-    <!--
-    -->
-    <TheMouse
+    <Mouse
       ref="mouse"
+      width="100" height="100"
       @mouseover="runaway"
       class="transition-transform ease-out duration-500"
       :style="{ transform: `translate(${offset.x}px, ${offset.y}px)` }"
     />
+    <!--
+    <TheMouse
+    />
+    -->
   </main>
 </template>
 
