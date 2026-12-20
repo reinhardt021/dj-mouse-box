@@ -59,7 +59,7 @@ function runaway() {
   }
   const target = boxRef.value?.$el?.getBoundingClientRect();
 
-  console.log({ origin, target });
+  //console.log({ origin, target });
   const oldOffset = offset.value;
   const newOffset = {
     x: oldOffset.x + getLeftDelta(origin, target, includeWidthDiff),
