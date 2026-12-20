@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
 import Box from './components/Box.vue'
 import TheMouse from './components/TheMouse.vue'
 import Mouse from './components/Mouse.vue'
@@ -95,9 +93,6 @@ function runaway() {
   </header>
 
   <main class="static h-full w-full">
-    <!--
-    <TheWelcome />
-    -->
     <Box ref="b1" class="top-0 left-0">.</Box>
     <Box ref="b2" class="top-0 right-0">.</Box>
     <Box ref="b3" class="bottom-0 right-0">.</Box>
