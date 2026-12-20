@@ -84,10 +84,10 @@ function runaway() {
     <!--
     <TheWelcome />
     -->
-    <Box ref="b1" class="top-0 left-0">X</Box>
-    <Box ref="b2" class="top-0 right-0">X</Box>
-    <Box ref="b3" class="bottom-0 right-0">X</Box>
-    <Box ref="b4" class="bottom-0 left-0">X</Box>
+    <Box ref="b1" class="top-0 left-0">.</Box>
+    <Box ref="b2" class="top-0 right-0">.</Box>
+    <Box ref="b3" class="bottom-0 right-0">.</Box>
+    <Box ref="b4" class="bottom-0 left-0">.</Box>
     <TheMouse
       ref="mouse"
       @mouseover="runaway"

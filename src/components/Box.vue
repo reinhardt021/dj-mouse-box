@@ -3,7 +3,7 @@
 
 <template>
   <div class="
-    absolute border-1 border-dotted rounded-md p-4
+    absolute border-0 border-dotted rounded-md p-4
   ">
     <slot />
   </div>

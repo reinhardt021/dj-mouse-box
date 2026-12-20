@@ -25,11 +25,11 @@ function updatePosition() {
 
 <template>
   <div class="
-      absolute border-2 border-solid rounded-md p-4
+      absolute border-0 border-solid rounded-md p-4
     "
     :class="positions[currentPosition]"
   >
-    MOUSE
+    🐭
   </div>
 </template>
 
