@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+    ports:
+    restart: unless-stopped
+    container_name: mouse_box
+    networks: cloudflared-network
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    container_name: mouse_box_cloudflared
+    networks: cloudflared-network
+networks:
+  cloudflared-network:
+    driver: bridge
